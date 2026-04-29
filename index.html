@@ -1,20 +1,20 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="HVAC Pro">
-<meta name="theme-color" content="#0a1628">
-<title>HVAC Pro</title>
+<meta name="apple-mobile-web-app-title" content="HVAC Val Pro">
+<meta name="theme-color" content="#0d1f35">
+<title>HVAC Val Pro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a1628;--bg2:#0f1f3d;--bg3:#162847;--panel:rgba(22,40,71,0.85);--accent:#00c8ff;--accent2:#ff6b35;--accent3:#00ff9d;--text:#e8f4ff;--text2:#7aa3c8;--border:rgba(0,200,255,0.2);--warn:#ffb020;--danger:#ff4757}
+:root{--bg:#152235;--bg2:#1c3050;--bg3:#243d63;--panel:rgba(30,55,90,0.85);--accent:#38b6ff;--accent2:#ff4444;--accent3:#00e5ff;--cold:#38b6ff;--hot:#ff4444;--text:#f0f8ff;--text2:#90b8d8;--border:rgba(56,182,255,0.25);--warn:#ffb020;--danger:#ff4444}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:'IBM Plex Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;padding-bottom:90px}
-body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,200,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,200,255,0.04) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(56,182,255,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(56,182,255,0.05) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
 
 /* INSTALL BANNER */
 .install-banner{background:linear-gradient(135deg,rgba(0,200,255,0.12),rgba(255,107,53,0.12));border:1px solid rgba(0,200,255,0.35);border-radius:14px;padding:16px;margin:16px 16px 0;display:none;gap:12px;align-items:flex-start;font-size:13px;color:var(--text)}
@@ -25,13 +25,13 @@ body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(
 .install-steps li{margin-bottom:3px}
 .dismiss-btn{background:none;border:1px solid var(--border);color:var(--text2);border-radius:8px;padding:6px 12px;font-size:12px;cursor:pointer;white-space:nowrap;font-family:'IBM Plex Sans',sans-serif}
 
-.top-nav{position:sticky;top:0;z-index:100;background:rgba(10,22,40,0.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
-.app-logo{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:22px;letter-spacing:2px;color:var(--accent);text-transform:uppercase}
-.app-logo span{color:var(--accent2)}
+.top-nav{position:sticky;top:0;z-index:100;background:rgba(15,28,48,0.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
+.app-logo{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:22px;letter-spacing:2px;text-transform:uppercase;background:linear-gradient(90deg,var(--cold),var(--hot));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.app-logo .val{background:linear-gradient(90deg,#ff6666,#ff2222);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .status-dot{width:8px;height:8px;border-radius:50%;background:var(--accent3);box-shadow:0 0 8px var(--accent3);animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
 
-.tab-bar{position:fixed;bottom:0;left:0;right:0;z-index:100;background:rgba(10,22,40,0.97);backdrop-filter:blur(20px);border-top:1px solid var(--border);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+.tab-bar{position:fixed;bottom:0;left:0;right:0;z-index:100;background:rgba(15,28,48,0.98);backdrop-filter:blur(20px);border-top:2px solid transparent;border-image:linear-gradient(90deg,var(--cold),var(--hot)) 1;display:flex;padding-bottom:env(safe-area-inset-bottom)}
 .tab-btn{flex:1;padding:14px 0 10px;border:none;background:none;color:var(--text2);font-family:'Rajdhani',sans-serif;font-weight:600;font-size:11px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:color 0.2s}
 .tab-btn.active{color:var(--accent)}
 .tab-btn svg{width:22px;height:22px}
@@ -58,9 +58,9 @@ textarea{resize:none;height:90px}
 .chip.selected{background:rgba(0,200,255,0.15);border-color:var(--accent);color:var(--accent)}
 
 .btn{width:100%;padding:15px;border:none;border-radius:10px;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:17px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all 0.2s;margin-top:6px}
-.btn-primary{background:linear-gradient(135deg,var(--accent),#0088cc);color:#fff;box-shadow:0 4px 20px rgba(0,200,255,0.3)}
+.btn-primary{background:linear-gradient(135deg,#38b6ff,#0077cc);color:#fff;box-shadow:0 4px 20px rgba(56,182,255,0.35)}
 .btn-primary:active{transform:scale(0.98)}
-.btn-orange{background:linear-gradient(135deg,var(--accent2),#cc4400);color:#fff;box-shadow:0 4px 20px rgba(255,107,53,0.3)}
+.btn-orange{background:linear-gradient(135deg,#ff4444,#cc0000);color:#fff;box-shadow:0 4px 20px rgba(255,68,68,0.35)}
 
 .result-panel{background:rgba(0,0,0,0.4);border:1px solid rgba(0,200,255,0.15);border-radius:12px;padding:16px;margin-top:16px;display:none}
 .result-panel.visible{display:block}
@@ -111,7 +111,7 @@ textarea{resize:none;height:90px}
 </div>
 
 <nav class="top-nav">
-  <div class="app-logo">HVAC<span>Pro</span></div>
+  <div class="app-logo">HVAC <span class="val">VAL</span> PRO</div>
   <div style="display:flex;align-items:center;gap:10px">
     <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text2)">v1.0</span>
     <div class="status-dot"></div>
@@ -121,24 +121,30 @@ textarea{resize:none;height:90px}
 <!-- HOME -->
 <div class="screen active" id="screen-home">
   <div class="hero">
-    <div class="hero-icon">
-      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#00c8ff" stroke-width="1.5">
-        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
-        <path d="M8 12h8M12 8v8"/>
+    <div class="hero-icon" style="background:linear-gradient(135deg,rgba(0,80,150,0.5),rgba(150,0,0,0.5));border-color:rgba(56,182,255,0.3)">
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+        <defs>
+          <linearGradient id="iconGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#38b6ff"/>
+            <stop offset="100%" style="stop-color:#ff4444"/>
+          </linearGradient>
+        </defs>
+        <path stroke="url(#iconGrad)" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+        <path stroke="url(#iconGrad)" d="M8 12h8M12 8v8"/>
       </svg>
     </div>
-    <div class="section-title">Field Engineer</div>
+    <div class="section-title" style="background:linear-gradient(90deg,#38b6ff,#ff4444);-webkit-background-clip:text;-webkit-text-fill-color:transparent">HVAC Val Pro</div>
     <div class="section-sub">HVAC Diagnostic & Report System</div>
   </div>
   <div class="home-cards">
-    <div class="home-card" onclick="goTab('diag')">
-      <span class="home-card-icon">🔧</span>
-      <h3>Diagnose</h3>
+    <div class="home-card" onclick="goTab('diag')" style="border-color:rgba(56,182,255,0.3);background:linear-gradient(135deg,rgba(30,55,90,0.9),rgba(0,80,150,0.3))">
+      <span class="home-card-icon">❄️</span>
+      <h3 style="color:#38b6ff">Diagnose</h3>
       <p>AI fault analysis by symptoms</p>
     </div>
-    <div class="home-card" onclick="goTab('report')">
-      <span class="home-card-icon">📋</span>
-      <h3>Report</h3>
+    <div class="home-card" onclick="goTab('report')" style="border-color:rgba(255,68,68,0.3);background:linear-gradient(135deg,rgba(90,30,30,0.9),rgba(150,0,0,0.3))">
+      <span class="home-card-icon">🔥</span>
+      <h3 style="color:#ff4444">Report</h3>
       <p>Generate service report</p>
     </div>
   </div>
